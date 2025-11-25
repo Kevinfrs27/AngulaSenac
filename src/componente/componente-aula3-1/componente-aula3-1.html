@@ -1,0 +1,31 @@
+<div class="conteudo">
+  <div class="titulo">🍕 Produtos Italianos 🇮🇹</div>
+
+  <div class="produto"
+       *ngFor="let p of produtos"
+       [ngClass]="{
+         'bastante': p.quantidade >= 100,
+         'medio': p.quantidade <= 99 && p.quantidade >= 1,
+         'acabou': p.quantidade < 1
+       }">
+       
+    <span>{{ p.nome | uppercase }}</span>
+
+    <!-- Mostrar ACABOU -->
+    <span *ngIf="p.quantidade < 1" >
+       {{ p.quantidade }} | ACABOU
+    </span>
+        <span *ngIf="p.quantidade <= 50">
+      {{ p.quantidade }} | ACABANDO
+    </span>
+
+
+    <!-- Mostrar quantidade -->
+    <span *ngIf="p.quantidade >= 1">
+      {{ p.quantidade }}
+    </span>
+
+    <span>{{ p.preco | currency:'BRL' }}</span>
+    <span>{{ p.validade | date:'dd/MM/yyyy' }}</span>
+  </div>
+</div>
